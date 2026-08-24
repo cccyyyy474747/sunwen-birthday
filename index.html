@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff8fbd" />
+  <title>孙文，生日快乐！</title>
+  <style>
+    :root {
+      --pink: #ff6fa9;
+      --pink-2: #ff9fc4;
+      --pink-3: #ffe0ed;
+      --cream: #fffaf7;
+      --ink: #60384a;
+      --red: #e64c6b;
+      --yellow: #ffd76a;
+      --shadow: 0 18px 45px rgba(170, 69, 110, .18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 14%, rgba(255,255,255,.9) 0 4px, transparent 5px),
+        radial-gradient(circle at 85% 30%, rgba(255,255,255,.8) 0 5px, transparent 6px),
+        linear-gradient(160deg, #fff8fb 0%, #ffd7e8 48%, #fff0f6 100%);
+    }
+
+    button { font: inherit; }
+    .sparkles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+    .sparkle {
+      position: absolute;
+      font-size: 22px;
+      animation: fly 1.7s ease-out forwards;
+      filter: drop-shadow(0 4px 3px rgba(160, 54, 98, .12));
+    }
+    @keyframes fly {
+      0% { transform: translate(-50%, 0) scale(.3) rotate(0); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translate(var(--dx), -150px) scale(1.15) rotate(var(--r)); opacity: 0; }
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(150deg, #ffd8e8, #fff7fb 55%, #ffc6dd);
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+    .intro.hidden { opacity: 0; visibility: hidden; }
+    .intro-inner { text-align: center; max-width: 420px; }
+    .intro-note { margin: 0 0 22px; color: #9d5873; font-size: 15px; letter-spacing: 0; }
+    .envelope {
+      width: min(78vw, 310px);
+      aspect-ratio: 1.45;
+      position: relative;
+      margin: 0 auto 30px;
+      border: 0;
+      cursor: pointer;
+      background: #ff90bb;
+      border-radius: 7px;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease;
+    }
+    .envelope:hover { transform: translateY(-5px) rotate(-1deg); }
+    .envelope:focus-visible { outline: 4px solid white; outline-offset: 5px; }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #ffaad0;
+      clip-path: polygon(0 0, 50% 56%, 100% 0);
+      transform-origin: top;
+    }
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #ffb9d5 50%, #ffa0c6 50%);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      transform: rotate(180deg);
+      border-radius: 7px;
+    }
+    .seal {
+      position: absolute;
+      z-index: 3;
+      left: 50%; top: 52%;
+      width: 62px; height: 62px;
+      display: grid; place-items: center;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      color: white; background: var(--red);
+      box-shadow: 0 5px 12px rgba(168, 53, 89, .26);
+      font-size: 31px;
+    }
+    .open-btn {
+      border: 0;
+      padding: 13px 26px;
+      border-radius: 999px;
+      color: white;
+      background: var(--pink);
+      box-shadow: 0 9px 20px rgba(220, 73, 134, .25);
+      cursor: pointer;
+    }
+
+    main { opacity: 0; transition: opacity .7s ease .25s; }
+    body.open main { opacity: 1; }
+    .hero {
+      min-height: 94svh;
+      display: grid;
+      place-items: center;
+      padding: 44px 20px 64px;
+      position: relative;
+      text-align: center;
+    }
+    .hero-inner { width: min(100%, 780px); }
+    .eyebrow { margin: 0 0 8px; color: #ad5d7c; font-size: 14px; }
+    h1 { margin: 0; color: var(--red); font-size: clamp(38px, 9vw, 76px); line-height: 1.12; font-weight: 900; letter-spacing: 0; }
+    .date { margin: 12px 0 22px; font-weight: 700; color: #a45774; }
+
+    .cat-scene { position: relative; width: min(78vw, 285px); margin: 0 auto 18px; }
+    .cat-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 7px;
+      filter: drop-shadow(0 15px 22px rgba(151, 75, 107, .16));
+    }
+    .cat-head {
+      position: absolute; left: 35px; top: 42px;
+      width: 200px; height: 164px;
+      background: #fffefd;
+      border: 4px solid #6a4b58;
+      border-radius: 48% 48% 44% 44%;
+      box-shadow: 0 14px 28px rgba(151, 75, 107, .13);
+      z-index: 2;
+    }
+    .ear { position: absolute; width: 67px; height: 74px; background: #fffefd; border: 4px solid #6a4b58; transform: rotate(45deg); top: 30px; border-radius: 15px 11px 20px 11px; }
+    .ear.left { left: 37px; }
+    .ear.right { right: 37px; }
+    .eye { position: absolute; top: 76px; width: 12px; height: 19px; border-radius: 50%; background: #654b55; }
+    .eye.left { left: 48px; } .eye.right { right: 48px; }
+    .nose { position: absolute; left: 50%; top: 98px; transform: translateX(-50%); width: 18px; height: 13px; border-radius: 50%; background: var(--yellow); border: 2px solid #c29a34; }
+    .whisker { position: absolute; width: 44px; height: 2px; background: #755865; top: 105px; }
+    .whisker.l1 { left: -29px; transform: rotate(8deg); } .whisker.l2 { left: -31px; top: 121px; transform: rotate(-5deg); }
+    .whisker.r1 { right: -29px; transform: rotate(-8deg); } .whisker.r2 { right: -31px; top: 121px; transform: rotate(5deg); }
+    .blush { position: absolute; top: 116px; width: 31px; height: 13px; background: #ffd1df; border-radius: 50%; filter: blur(1px); }
+    .blush.left { left: 28px; } .blush.right { right: 28px; }
+    .bow { position: absolute; right: 9px; top: 25px; z-index: 4; width: 74px; height: 57px; }
+    .bow::before, .bow::after { content: ""; position: absolute; top: 8px; width: 42px; height: 42px; background: var(--pink); border: 3px solid #c83e75; }
+    .bow::before { left: 0; border-radius: 55% 45% 45% 55%; transform: rotate(16deg); }
+    .bow::after { right: 0; border-radius: 45% 55% 55% 45%; transform: rotate(-16deg); }
+    .bow span { position: absolute; z-index: 2; left: 27px; top: 17px; width: 23px; height: 23px; border-radius: 50%; background: #ff83b5; border: 3px solid #c83e75; }
+    .cake { position: absolute; z-index: 6; left: 79px; bottom: 0; width: 112px; height: 57px; border-radius: 8px 8px 16px 16px; background: #ff9dc2; border: 3px solid #a95474; box-shadow: inset 0 13px #fff7f2; }
+    .cake::before { content: ""; position: absolute; left: 49px; top: -39px; width: 10px; height: 38px; border-radius: 4px; background: repeating-linear-gradient(135deg, #fff 0 5px, #ff6f9f 5px 10px); border: 2px solid #a95474; }
+    .cake::after { content: ""; position: absolute; left: 48px; top: -58px; width: 15px; height: 22px; background: var(--yellow); border-radius: 60% 40% 55% 45%; transform: rotate(10deg); box-shadow: 0 0 16px #ffcb4d; animation: flicker .9s ease-in-out infinite alternate; }
+    @keyframes flicker { to { transform: rotate(-8deg) scale(.88); } }
+
+    .wish { font-size: clamp(17px, 4vw, 21px); line-height: 1.8; margin: 5px auto 22px; max-width: 560px; }
+    .heart-btn {
+      border: 0; border-radius: 999px; padding: 14px 23px;
+      color: white; background: var(--red); cursor: pointer; font-weight: 700;
+      box-shadow: 0 10px 23px rgba(211, 61, 111, .26);
+      transition: transform .2s ease;
+    }
+    .heart-btn:hover { transform: translateY(-3px) scale(1.03); }
+    .scroll-hint { position: absolute; bottom: 22px; color: #a9637e; font-size: 13px; animation: bob 1.4s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(6px); } }
+
+    .section { padding: 70px 20px; }
+    .section-inner { width: min(100%, 760px); margin: auto; }
+    .section h2 { margin: 0 0 28px; text-align: center; color: var(--red); font-size: clamp(27px, 6vw, 40px); }
+    .letter-wrap { text-align: center; }
+    .letter {
+      position: relative; max-width: 650px; margin: auto; padding: 40px clamp(24px, 7vw, 58px);
+      background: #fffefb; border: 1px solid #f4cada; border-radius: 7px;
+      box-shadow: var(--shadow); text-align: left; transform: rotate(-.5deg);
+    }
+    .letter::before { content: "♥"; position: absolute; right: 28px; top: 22px; color: #ff8fb7; font-size: 30px; transform: rotate(9deg); }
+    .letter p { margin: 0 0 15px; line-height: 1.95; }
+    .signature { margin-top: 6px; text-align: right; color: var(--red); font-weight: 700; }
+    .signature img { display: block; width: 116px; height: auto; margin: 2px 0 0 auto; opacity: .86; }
+    .final { text-align: center; padding: 45px 20px 70px; }
+    .final p { margin: 0 0 7px; }
+    .tiny { font-size: 13px; color: #a26b80; }
+
+    @media (max-width: 520px) {
+      .hero { min-height: 92svh; padding-top: 30px; }
+      .cat-scene { width: min(68vw, 265px); margin-bottom: 14px; }
+      .letter { padding-top: 50px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <p class="intro-note">有一封只属于孙文的信</p>
+      <button class="envelope" id="envelope" aria-label="打开生日信">
+        <span class="seal">♥</span>
+      </button>
+      <br />
+      <button class="open-btn" id="openBtn">点击拆开</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>孙文，生日快乐！</h1>
+        <p class="date">8 月 25 日 · 今天的可爱都属于你</p>
+
+        <div class="cat-scene">
+          <img class="cat-photo" src="hello-kitty-transparent.png" alt="戴粉色蝴蝶结的可爱猫咪" />
+        </div>
+
+        <p class="wish">愿你新的一岁，被喜欢的事填满，<br />被温柔和好运稳稳接住。</p>
+        <button class="heart-btn" id="heartBtn">♥ 收下我的祝福</button>
+      </div>
+      <div class="scroll-hint">往下看看 ↓</div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner letter-wrap">
+        <h2>写给最特别的你</h2>
+        <article class="letter">
+          <p>亲爱的孙文：</p>
+          <p>展信安好，生日快乐！时光悄悄向前，转眼间我们相识已一年有余。和你一起出去玩的每一次，都像收藏进日子里的小小星光，真的特别特别开心。谢谢你一直以来的陪伴，让平常的时光也变得闪闪发亮。</p>
+          <p>愿你的生活有拆不完的小惊喜，有甜甜的好运，也有我认真准备的每一次陪伴。开心的时候我陪你笑，偶尔不开心的时候，也记得我一直都在。</p>
+          <p>新的一岁，继续闪闪发光吧。你值得这世界上所有温柔又美好的事情。</p>
+          <p class="signature"><img src="signature-transparent.png" alt="签名" /></p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="final">
+      <p>孙文，生日快乐。</p>
+      <p class="tiny">这份小小的心意，只为你。</p>
+    </footer>
+  </main>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const sparkleBox = document.getElementById('sparkles');
+
+    function burst(x = innerWidth / 2, y = innerHeight * .72, amount = 24) {
+      const icons = ['♥', '♡', '✦', '★'];
+      for (let i = 0; i < amount; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x + (Math.random() - .5) * 90}px`;
+        el.style.top = `${y + (Math.random() - .5) * 35}px`;
+        el.style.color = ['#ff5d9a', '#ff93bb', '#e94e77', '#ffc94f'][Math.floor(Math.random() * 4)];
+        el.style.setProperty('--dx', `${(Math.random() - .5) * 230}px`);
+        el.style.setProperty('--r', `${(Math.random() - .5) * 130}deg`);
+        el.style.animationDelay = `${Math.random() * .18}s`;
+        sparkleBox.appendChild(el);
+        setTimeout(() => el.remove(), 2100);
+      }
+    }
+
+    function openLetter() {
+      burst(innerWidth / 2, innerHeight / 2, 32);
+      intro.classList.add('hidden');
+      document.body.classList.add('open');
+      setTimeout(() => intro.remove(), 800);
+    }
+
+    document.getElementById('envelope').addEventListener('click', openLetter);
+    document.getElementById('openBtn').addEventListener('click', openLetter);
+    document.getElementById('heartBtn').addEventListener('click', (event) => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top, 34);
+      event.currentTarget.textContent = '♥ 祝福已被孙文收下';
+    });
+
+  </script>
+</body>
+</html>
